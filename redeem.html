@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>리딤 코드 · Roblox_modifier</title>
+<link rel="icon" href="/icon.png" type="image/png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#f2f6ff; --bg2:#fbfcff; --card:#ffffff; --ink:#0f1218; --muted:#7b8294; --line:#d9e1f5; --field:#f4f7ff;
+  --btn:#335fff; --btn2:#5b82ff; --soft:#e8edff; --soft-ink:#335fff; --err:#e5484d; --blob:#a9c1ff;
+  --shadow:rgba(40,70,160,.18);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0b0f1c; --bg2:#0b0d12; --card:#151922; --ink:#f3f5f9; --muted:#8890a3; --line:#262c3a; --field:#1b2030;
+    --btn:#4a72ff; --btn2:#6f90ff; --soft:#1a2244; --soft-ink:#9bb0ff; --err:#ff6b70; --blob:#2a4cc7; --shadow:rgba(0,0,0,.5)}
+}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%}
+body{margin:0;min-height:100%;position:relative;overflow-x:hidden;color:var(--ink);
+  background:linear-gradient(180deg,var(--bg) 0,var(--bg2) 100%) fixed;
+  font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  line-height:1.6;-webkit-font-smoothing:antialiased;
+  display:flex;justify-content:center;align-items:flex-start;padding:clamp(24px,9vh,96px) 20px 48px}
+
+/* 배경 블롭 */
+.blob{position:fixed;z-index:0;border-radius:50%;background:var(--blob);filter:blur(90px);opacity:.32;pointer-events:none;animation:float 14s ease-in-out infinite alternate}
+.b1{width:340px;height:340px;top:-90px;left:-100px}
+.b2{width:300px;height:300px;bottom:-80px;right:-90px;animation-delay:-6s}
+@keyframes float{to{transform:translate(40px,30px) scale(1.12)}}
+
+main{position:relative;z-index:1;width:100%;max-width:400px}
+.back{display:inline-flex;align-items:center;gap:4px;color:var(--muted);font-size:14px;text-decoration:none;margin:0 0 20px 4px}
+.back:hover{color:var(--ink)}
+.back svg{width:16px;height:16px}
+
+/* 티켓 카드 */
+.wrap{filter:drop-shadow(0 18px 36px var(--shadow))}
+.card{background:var(--card);border-radius:28px;
+  -webkit-mask:radial-gradient(circle 14px at 0 240px,#0000 97%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 14px at 100% 240px,#0000 97%,#000) 100% 0/51% 100% no-repeat;
+          mask:radial-gradient(circle 14px at 0 240px,#0000 97%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 14px at 100% 240px,#0000 97%,#000) 100% 0/51% 100% no-repeat}
+.top{height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 24px 0;position:relative}
+.top::before{content:"";position:absolute;top:10px;left:50%;width:220px;height:160px;transform:translateX(-50%);
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--btn) 22%,transparent),transparent)}
+.mascot{position:relative;width:104px;height:104px;display:block}
+h1{position:relative;font-size:28px;line-height:1.2;letter-spacing:-.03em;font-weight:800;margin:0 0 6px}
+.lead{position:relative;margin:0;color:var(--muted);font-size:15px}
+.perf{height:0;margin:0 22px;border-top:2px dashed var(--line)}
+.bottom{padding:24px 24px 26px}
+
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:8px}
+.field{position:relative}
+.field svg{position:absolute;left:16px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+input{width:100%;height:56px;padding:0 16px 0 46px;border:1.5px solid transparent;border-radius:14px;background:var(--field);color:var(--ink);
+  font:inherit;font-size:17px;font-weight:500;outline:0;transition:border-color .15s,box-shadow .15s,background .15s}
+input::placeholder{color:var(--muted);font-weight:400}
+input:focus{border-color:var(--btn);background:var(--card);box-shadow:0 0 0 4px color-mix(in srgb,var(--btn) 16%,transparent)}
+input.bad{border-color:var(--err);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.field + label{margin-top:16px}
+select{width:100%;height:56px;padding:0 44px 0 16px;border:1.5px solid transparent;border-radius:14px;background:var(--field);color:var(--ink);
+  font:inherit;font-size:16px;font-weight:500;outline:0;cursor:pointer;-webkit-appearance:none;appearance:none;transition:border-color .15s,box-shadow .15s,background .15s}
+select:focus{border-color:var(--btn);background:var(--card);box-shadow:0 0 0 4px color-mix(in srgb,var(--btn) 16%,transparent)}
+select:disabled{opacity:.6;cursor:default}
+.field.sel svg.chev{left:auto;right:16px}
+.msg{min-height:22px;margin:8px 2px 14px;font-size:14px;color:var(--err)}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:56px;border:0;border-radius:14px;
+  background:linear-gradient(135deg,var(--btn),var(--btn2));color:#fff;font:inherit;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer;
+  transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:scale(.985)}
+.btn:focus-visible{outline:2px solid var(--btn);outline-offset:3px}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* 성공 */
+.ok{display:none;text-align:center;padding:4px 0 2px}
+.check{position:relative;width:64px;height:64px;margin:0 auto 16px;border-radius:50%;background:var(--soft);color:var(--soft-ink);display:grid;place-items:center;animation:pop .4s cubic-bezier(.2,1.4,.4,1)}
+.check::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--btn);animation:ring 1.2s ease-out infinite}
+.check svg{width:30px;height:30px}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+@keyframes ring{to{transform:scale(1.6);opacity:0}}
+.ok h2{margin:0 0 4px;font-size:21px;letter-spacing:-.02em}
+.ok p{margin:0 0 18px;color:var(--muted);font-size:14px}
+.bar{height:5px;margin:0 0 20px;border-radius:9px;background:var(--field);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--btn),var(--btn2))}
+.done .bar i{animation:fill 1.2s ease-out forwards}
+@keyframes fill{to{width:100%}}
+.done form{display:none}
+.done .ok{display:block}
+
+@media (prefers-reduced-motion:reduce){.blob,input.bad,.check,.check::after,.done .bar i{animation:none}.done .bar i{width:100%}.btn,input{transition:none}}
+</style>
+</head>
+<body>
+<div class="blob b1" aria-hidden="true"></div>
+<div class="blob b2" aria-hidden="true"></div>
+
+<main id="page">
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    돌아가기
+  </a>
+
+  <div class="wrap">
+    <div class="card">
+      <div class="top">
+        <img class="mascot" src="/mascot.gif" alt="" width="104" height="104">
+        <h1>리딤 코드</h1>
+        <p class="lead">코드를 입력하면 다운로드가 시작돼요</p>
+      </div>
+      <div class="perf" aria-hidden="true"></div>
+
+      <div class="bottom">
+        <form id="f" autocomplete="off">
+          <label for="code">코드</label>
+          <div class="field">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3m-4 4l3 3m-6-1l2 2"/></svg>
+            <input id="code" name="code" type="text" placeholder="코드를 입력해 주세요" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" required>
+          </div>
+          <label for="ver">버전</label>
+          <div class="field sel">
+            <select id="ver" name="ver" disabled><option>불러오는 중…</option></select>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="msg" id="msg" role="alert" aria-live="polite"></div>
+          <button class="btn" type="submit">확인</button>
+        </form>
+
+        <div class="ok" id="ok">
+          <div class="check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </div>
+          <h2>코드가 확인됐어요</h2>
+          <p>다운로드를 준비하고 있어요</p>
+          <div class="bar" aria-hidden="true"><i></i></div>
+          <a class="btn" id="dl" href="#">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+            바로 다운로드
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  // ✏️ index.html과 같은 GitHub 정보
+  var GH = { owner: 'devertical11-hub', repo: 'ModApp' };
+  // ✏️ 리딤 코드 (대소문자 구분 없이 확인해요)
+  var CODE = 'Vertical';
+
+  var dl = document.getElementById('dl'), input = document.getElementById('code'), msg = document.getElementById('msg');
+  dl.href = 'https://github.com/' + GH.owner + '/' + GH.repo + '/releases/latest'; // 불러오기 실패 시 대비
+
+  var ver = document.getElementById('ver'), list = [];
+  function fmt(b){ return (b / 1048576).toFixed(b < 10485760 ? 1 : 0) + ' MB'; }
+  fetch('https://api.github.com/repos/' + GH.owner + '/' + GH.repo + '/releases?per_page=30')
+    .then(function(r){ return r.ok ? r.json() : Promise.reject(); })
+    .then(function(rels){
+      rels.forEach(function(rel){
+        var a = (rel.assets || []).filter(function(x){ return /\.apk$/i.test(x.name); })[0];
+        if (a) list.push({ tag: /^v/i.test(rel.tag_name) ? rel.tag_name : 'v' + rel.tag_name, url: a.browser_download_url, size: a.size });
+      });
+      if (!list.length) return Promise.reject();
+      ver.innerHTML = '';
+      list.forEach(function(v, i){
+        var o = document.createElement('option');
+        o.value = i; o.textContent = v.tag + ' · ' + fmt(v.size) + (i === 0 ? ' (최신)' : '');
+        ver.appendChild(o);
+      });
+      ver.disabled = false; dl.href = list[0].url;
+    }).catch(function(){ ver.innerHTML = '<option>최신 버전</option>'; });
+  ver.addEventListener('change', function(){ if (list[ver.value]) dl.href = list[ver.value].url; });
+
+  document.getElementById('f').addEventListener('submit', function(e){
+    e.preventDefault();
+    if (input.value.trim().toLowerCase() === CODE.toLowerCase()) {
+      document.getElementById('page').classList.add('done');
+      setTimeout(function(){ window.location.href = dl.href; }, 1300);
+    } else {
+      msg.textContent = '코드가 올바르지 않아요. 다시 확인해 주세요.';
+      input.classList.remove('bad'); void input.offsetWidth; input.classList.add('bad');
+      input.select();
+    }
+  });
+  input.addEventListener('input', function(){ msg.textContent = ''; input.classList.remove('bad'); });
+</script>
+</body>
+</html>
