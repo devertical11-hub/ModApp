@@ -79,7 +79,7 @@ dialog p strong{color:var(--ink);font-weight:600}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
     다운로드
   </button>
-  <div class="meta"><span>v1.4.9</span><span id="size">–</span><span id="date">–</span></div>
+  <div class="meta"><span id="ver">v1.4.9</span><span id="size">–</span><span id="date">–</span></div>
 
   <section class="guide">
     <h2>설치 방법</h2>
@@ -113,7 +113,7 @@ dialog p strong{color:var(--ink);font-weight:600}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       취소
     </button>
-    <a class="btn" href="/app.apk" download id="go">
+    <a class="btn" href="/app.apk" download id="go" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
       다운로드
     </a>
@@ -122,34 +122,36 @@ dialog p strong{color:var(--ink);font-weight:600}
 
 <script>
   // ✏️ 본인 GitHub 정보로 수정하세요 (저장소는 public이어야 해요)
-  var GH = { owner: 'YOUR_GITHUB_ID', repo: 'YOUR_REPO', path: 'app.apk', branch: 'main' };
+  var GH = { owner: 'YOUR_GITHUB_ID', repo: 'YOUR_REPO' };
 
-  (function loadMeta(){
-    var base = 'https://api.github.com/repos/' + GH.owner + '/' + GH.repo;
-    var key = 'apk-meta:' + GH.owner + '/' + GH.repo + '/' + GH.path;
-    var sizeEl = document.getElementById('size'), dateEl = document.getElementById('date');
+  (function loadRelease(){
+    var key = 'apk-release:' + GH.owner + '/' + GH.repo;
+    var verEl = document.getElementById('ver'), sizeEl = document.getElementById('size'),
+        dateEl = document.getElementById('date'), go = document.getElementById('go');
+    go.href = 'https://github.com/' + GH.owner + '/' + GH.repo + '/releases/latest'; // 불러오기 실패 시 대비
 
     function show(m){
+      if (m.url) go.href = m.url;
+      if (m.tag) verEl.textContent = /^v/i.test(m.tag) ? m.tag : 'v' + m.tag;
       if (m.size) sizeEl.textContent = (m.size / 1048576).toFixed(m.size < 10485760 ? 1 : 0) + ' MB';
       if (m.date) {
-        var parts = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' })
-          .formatToParts(new Date(m.date)).reduce(function(a, p){ a[p.type] = p.value; return a; }, {});
-        dateEl.textContent = parts.year + '.' + parts.month + '.' + parts.day;
+        var p = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' })
+          .formatToParts(new Date(m.date)).reduce(function(a, x){ a[x.type] = x.value; return a; }, {});
+        dateEl.textContent = p.year + '.' + p.month + '.' + p.day;
       }
     }
 
     try { var c = JSON.parse(sessionStorage.getItem(key)); if (c) { show(c); return; } } catch (e) {}
 
-    var q = '?ref=' + encodeURIComponent(GH.branch);
-    Promise.all([
-      fetch(base + '/contents/' + GH.path + q).then(function(r){ return r.ok ? r.json() : Promise.reject(); }),
-      fetch(base + '/commits?sha=' + encodeURIComponent(GH.branch) + '&path=' + encodeURIComponent(GH.path) + '&per_page=1')
-        .then(function(r){ return r.ok ? r.json() : Promise.reject(); })
-    ]).then(function(res){
-      var m = { size: res[0].size, date: res[1][0] && res[1][0].commit.committer.date };
-      show(m);
-      try { sessionStorage.setItem(key, JSON.stringify(m)); } catch (e) {}
-    }).catch(function(){ /* 실패하면 – 로 표시 */ });
+    fetch('https://api.github.com/repos/' + GH.owner + '/' + GH.repo + '/releases/latest')
+      .then(function(r){ return r.ok ? r.json() : Promise.reject(); })
+      .then(function(rel){
+        var a = (rel.assets || []).filter(function(x){ return /\.apk$/i.test(x.name); })[0];
+        if (!a) return;
+        var m = { url: a.browser_download_url, size: a.size, date: a.updated_at, tag: rel.tag_name };
+        show(m);
+        try { sessionStorage.setItem(key, JSON.stringify(m)); } catch (e) {}
+      }).catch(function(){});
   })();
 
   var dlg = document.getElementById('confirm');
