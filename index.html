@@ -9,18 +9,18 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
-  --bg:#ffffff; --surface:#ffffff; --ink:#111214; --muted:#80858f; --line:#ececef;
+  --bg:#eef3ff; --bg2:#f9fbff; --surface:#ffffff; --ink:#111214; --muted:#80858f; --line:#ececef;
   --btn:#335fff; --btn-ink:#ffffff; --soft:#eef1ff; --soft-ink:#335fff; --ghost:#f2f3f5;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#0d0e10; --surface:#17191d; --ink:#f3f4f6; --muted:#868b96; --line:#24272d;
+  :root{--bg:#0c1224; --bg2:#0d0e12; --surface:#17191d; --ink:#f3f4f6; --muted:#868b96; --line:#24272d;
     --btn:#4a72ff; --btn-ink:#ffffff; --soft:#1a2142; --soft-ink:#8ea5ff; --ghost:#23262c}
 }
 *,*::before,*::after{box-sizing:inherit}
 html{height:100%}
-body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);
+body{margin:0;min-height:100%;background:var(--bg);background:linear-gradient(180deg,var(--bg) 0,var(--bg2) 100%) fixed;color:var(--ink);
   font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
   line-height:1.6;-webkit-font-smoothing:antialiased;
   display:flex;justify-content:center;padding:clamp(48px,14vh,140px) 24px 48px}
@@ -53,14 +53,13 @@ h1{font-size:clamp(28px,7vw,34px);line-height:1.2;letter-spacing:-.03em;font-wei
 footer{margin-top:48px;color:var(--muted);font-size:13px}
 
 /* 팝업 */
-dialog{width:calc(100% - 40px);max-width:360px;padding:28px 24px 20px;border:0;border-radius:20px;
+dialog{text-align:center;width:calc(100% - 40px);max-width:360px;padding:28px 24px 20px;border:0;border-radius:20px;
   background:var(--surface);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.25)}
 dialog::backdrop{background:rgba(10,12,16,.5);backdrop-filter:blur(2px)}
 dialog[open]{animation:pop .18s ease-out}
 @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
-.warn{width:48px;height:48px;border-radius:50%;background:var(--soft);color:var(--soft-ink);display:grid;place-items:center}
-.warn svg{width:24px;height:24px}
-dialog h3{margin:16px 0 8px;font-size:20px;letter-spacing:-.02em}
+.mascot{display:block;width:120px;height:120px;margin:-4px auto 0}
+dialog h3{margin:8px 0 8px;font-size:20px;letter-spacing:-.02em}
 dialog p{margin:0 0 24px;color:var(--muted);font-size:15px;line-height:1.65}
 dialog p strong{color:var(--ink);font-weight:600}
 .actions{display:flex;gap:8px}
@@ -103,11 +102,9 @@ dialog p strong{color:var(--ink);font-weight:600}
 </main>
 
 <dialog id="confirm" aria-labelledby="confirm-title">
-  <div class="warn" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
-  </div>
+  <img class="mascot" src="/mascot.gif" alt="" width="120" height="120">
   <h3 id="confirm-title">다운로드 전에 확인해 주세요</h3>
-  <p>이 파일은 <strong>SeungMin</strong>이 제작했어요. 사용하면서 생기는 모든 책임은 <strong>본인에게</strong> 있어요.</p>
+  <p>이 앱은 <strong>비공식</strong>으로 만들어졌어요.<br>사용하면서 생기는 모든 책임은 <strong>본인에게</strong> 있어요.</p>
   <div class="actions">
     <button class="btn ghost" type="button" id="cancel">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
