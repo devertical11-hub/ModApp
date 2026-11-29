@@ -9,13 +9,13 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
-  --bg:#eef3ff; --bg2:#f9fbff; --surface:#ffffff; --ink:#111214; --muted:#80858f; --line:#ececef;
+  --bg:#f2f6ff; --bg2:#fbfcff; --blob:#a9c1ff; --surface:#ffffff; --ink:#111214; --muted:#80858f; --line:#ececef;
   --btn:#335fff; --btn-ink:#ffffff; --soft:#eef1ff; --soft-ink:#335fff; --ghost:#f2f3f5;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#0c1224; --bg2:#0d0e12; --surface:#17191d; --ink:#f3f4f6; --muted:#868b96; --line:#24272d;
+  :root{--bg:#0b0f1c; --bg2:#0b0d12; --blob:#2a4cc7; --surface:#17191d; --ink:#f3f4f6; --muted:#868b96; --line:#24272d;
     --btn:#4a72ff; --btn-ink:#ffffff; --soft:#1a2142; --soft-ink:#8ea5ff; --ghost:#23262c}
 }
 *,*::before,*::after{box-sizing:inherit}
@@ -24,7 +24,12 @@ body{margin:0;min-height:100%;background:var(--bg);background:linear-gradient(18
   font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
   line-height:1.6;-webkit-font-smoothing:antialiased;
   display:flex;justify-content:center;padding:clamp(48px,14vh,140px) 24px 48px}
-main{width:100%;max-width:400px}
+body{position:relative;overflow-x:hidden}
+.blob{position:fixed;z-index:0;border-radius:50%;background:var(--blob);filter:blur(90px);opacity:.32;pointer-events:none;animation:float 14s ease-in-out infinite alternate}
+.b1{width:340px;height:340px;top:-90px;left:-100px}
+.b2{width:300px;height:300px;bottom:-80px;right:-90px;animation-delay:-6s}
+@keyframes float{to{transform:translate(40px,30px) scale(1.12)}}
+main{position:relative;z-index:1;width:100%;max-width:400px}
 .icon{display:block;width:72px;height:72px;border-radius:18px}
 h1{font-size:clamp(28px,7vw,34px);line-height:1.2;letter-spacing:-.03em;font-weight:700;margin:24px 0 8px;word-break:break-all}
 .lead{color:var(--muted);margin:0 0 36px;font-size:16px}
@@ -65,10 +70,12 @@ dialog p strong{color:var(--ink);font-weight:600}
 .actions{display:flex;gap:8px}
 .actions .btn{height:48px;font-size:15px}
 .actions .btn.ghost{flex:0 0 40%}
-@media (prefers-reduced-motion:reduce){dialog[open]{animation:none}.btn{transition:none}}
+@media (prefers-reduced-motion:reduce){.blob{animation:none}dialog[open]{animation:none}.btn{transition:none}}
 </style>
 </head>
 <body>
+<div class="blob b1" aria-hidden="true"></div>
+<div class="blob b2" aria-hidden="true"></div>
 <main>
   <img class="icon" src="/icon.png" alt="" width="72" height="72">
   <h1>Roblox_modifier</h1>
@@ -110,7 +117,7 @@ dialog p strong{color:var(--ink);font-weight:600}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       취소
     </button>
-    <a class="btn" href="/app.apk" download id="go" rel="noopener">
+    <a class="btn" href="/redeem.html" id="go">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
       다운로드
     </a>
@@ -125,10 +132,8 @@ dialog p strong{color:var(--ink);font-weight:600}
     var key = 'apk-release:' + GH.owner + '/' + GH.repo;
     var verEl = document.getElementById('ver'), sizeEl = document.getElementById('size'),
         dateEl = document.getElementById('date'), go = document.getElementById('go');
-    go.href = 'https://github.com/' + GH.owner + '/' + GH.repo + '/releases/latest'; // 불러오기 실패 시 대비
 
     function show(m){
-      if (m.url) go.href = m.url;
       if (m.tag) verEl.textContent = /^v/i.test(m.tag) ? m.tag : 'v' + m.tag;
       if (m.size) sizeEl.textContent = (m.size / 1048576).toFixed(m.size < 10485760 ? 1 : 0) + ' MB';
       if (m.date) {
